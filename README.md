@@ -1,70 +1,206 @@
-# ⚡ Kinetic Kitchen — Activity-Based Nutrition Assistant
+# 🍽️ Kinetic Kitchen
 
-A full-stack React web application that connects physical activity with personalized nutrition.
+AI-powered nutrition and fitness tracking application with separated frontend and backend architecture.
+
+**Deployed**: Frontend on Vercel | Backend on Render
 
 ---
 
-## 📁 Folder Structure
+## 📁 Project Structure
 
 ```
 kinetic-kitchen/
-├── public/
-│   └── index.html
-├── src/
-│   ├── main.jsx                  ← React entry point
-│   ├── App.jsx                   ← Root component, layout & state orchestration
-│   │
-│   ├── components/               ← UI Components (one responsibility each)
-│   │   ├── Navbar.jsx            ← Fixed navigation bar
-│   │   ├── Hero.jsx              ← Landing hero section
-│   │   ├── CalculatorForm.jsx    ← User input form with validation
-│   │   ├── Dashboard.jsx         ← Results dashboard (metrics + meals + charts)
-│   │   ├── MetricCard.jsx        ← Single stat display card
-│   │   ├── MealCard.jsx          ← Single meal suggestion card
-│   │   ├── HydrationTracker.jsx  ← Interactive water intake tracker
-│   │   ├── ChartsSection.jsx     ← All 4 Recharts visualizations
-│   │   ├── AboutSection.jsx      ← Science info cards
-│   │   └── Footer.jsx            ← App footer
-│   │
-│   ├── hooks/
-│   │   └── useNutrition.js       ← Custom hook: form state, validation, calculation
-│   │
-│   ├── utils/
-│   │   └── nutritionEngine.js    ← Pure functions: BMR, TDEE, macros, hydration
-│   │
-│   ├── data/
-│   │   └── meals.js              ← Meal recommendation data by goal
-│   │
-│   └── styles/
-│       └── global.css            ← All CSS (variables, layout, animations)
+├── frontend/          # React/Vite app → Deploy to Vercel
+│   ├── src/
+│   ├── package.json
+│   ├── vite.config.js
+│   └── vercel.json
 │
-├── package.json
-└── vite.config.js
+├── backend/           # Express.js API → Deploy to Render
+│   ├── src/
+│   ├── package.json
+│   └── render.yaml
+│
+├── DEPLOYMENT.md      # Step-by-step deployment guide
+├── STRUCTURE.md       # Architecture documentation
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Deployment Overview
 
-```bash
-npm install
-npm run dev
+| Component | Platform | Config File |
+|-----------|----------|-------------|
+| **Frontend** | [Vercel](https://vercel.com) | `frontend/vercel.json` |
+| **Backend** | [Render](https://render.com) | `backend/render.yaml` |
+
+---
+
+## ⚡ Quick Deploy
+
+### Frontend → Vercel
+
+1. Push code to GitHub
+2. Go to Vercel dashboard
+3. Select repo → `frontend/` folder
+4. Set environment variable: `VITE_API_URL` = backend URL
+5. Deploy ✅
+
+```
+Frontend: https://app-name.vercel.app
 ```
 
-## 🧠 Architecture
+### Backend → Render
 
-| Layer | File | Purpose |
-|---|---|---|
-| **Logic** | `nutritionEngine.js` | Pure math functions (BMR, TDEE, macros) |
-| **Data** | `meals.js` | Static meal database |
-| **State** | `useNutrition.js` | Custom hook managing all form + result state |
-| **UI** | `components/*.jsx` | Presentational components, each focused on one section |
-| **Root** | `App.jsx` | Wires everything together, passes props down |
+1. Go to Render dashboard
+2. Create Web Service → Connect GitHub
+3. Select repo → `backend/` folder
+4. Set environment variables (NODE_ENV, FRONTEND_URL, JWT_SECRET)
+5. Deploy ✅
 
-## 🔬 Science
+```
+Backend: https://app-name.onrender.com
+```
 
-- **BMR**: Mifflin-St Jeor Equation
-- **TDEE**: BMR × Activity Multiplier (5 levels)
-- **Goal Calories**: TDEE ±15-20% based on goal
-- **Macros**: Goal-specific P/C/F percentage splits
-- **Hydration**: Body weight × 0.033L + workout adjustment
+---
+
+## 💻 Local Development
+
+### Setup
+
+```bash
+# Install dependencies
+npm install
+
+# Or separately:
+cd frontend && npm install
+cd ../backend && npm install
+```
+
+### Run Development
+
+```bash
+# Terminal 1: Frontend
+cd frontend
+npm run dev          # http://localhost:5173
+
+# Terminal 2: Backend
+cd backend
+npm run dev          # http://localhost:5000
+```
+
+---
+
+## 🔧 Environment Variables
+
+### Frontend `.env`
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### Backend `.env`
+```env
+NODE_ENV=development
+PORT=5000
+FRONTEND_URL=http://localhost:5173
+JWT_SECRET=your-secret-key
+```
+
+---
+
+## 📚 Documentation
+
+- **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Detailed deployment steps
+- **[STRUCTURE.md](./STRUCTURE.md)** - Architecture & setup
+- **[frontend/vercel.json](./frontend/vercel.json)** - Vercel config
+- **[backend/render.yaml](./backend/render.yaml)** - Render config
+
+---
+
+## 🔗 API Architecture
+
+```
+Frontend (React/Vercel)
+        ↓
+   HTTP Requests
+        ↓
+Backend API (Express/Render)
+        ↓
+   Response
+```
+
+---
+
+## ✅ Deployment Checklist
+
+- [ ] Code pushed to GitHub
+- [ ] Vercel connected to repo (frontend folder)
+- [ ] Render connected to repo (backend folder)
+- [ ] Environment variables configured
+- [ ] CORS enabled in backend
+- [ ] Frontend can reach backend API
+- [ ] Test all features
+
+---
+
+## 🎯 Features
+
+- User authentication
+- Nutrition tracking
+- Meal recommendations
+- Progress analytics
+- Responsive UI
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React 18 + Vite
+- **Backend**: Node.js + Express
+- **Hosting**: Vercel + Render
+- **Database**: (Ready for integration)
+
+---
+
+## 📝 Scripts
+
+### Frontend
+```bash
+npm run dev      # Development server
+npm run build    # Production build
+npm run preview  # Preview build
+```
+
+### Backend
+```bash
+npm run dev      # Development with auto-reload
+npm start        # Production server
+```
+
+### Root
+```bash
+npm run setup    # Install all dependencies
+npm run dev      # Run both frontend & backend
+npm run build    # Build frontend
+```
+
+---
+
+## 🔐 Security Notes
+
+- Never commit `.env` files
+- Use strong JWT_SECRET
+- Validate all API inputs
+- Enable CORS properly
+- Use HTTPS in production (automatic)
+
+---
+
+## 🆘 Issues?
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for troubleshooting guide.
+
+---
+
+**Get started**: [DEPLOYMENT.md](./DEPLOYMENT.md) 🚀

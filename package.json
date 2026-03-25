@@ -1,21 +1,33 @@
 {
   "name": "kinetic-kitchen",
-  "version": "1.0.0",
-  "description": "Activity-Based Nutrition Assistant",
-  "type": "module",
+  "version": "2.0.0",
+  "description": "AI-Powered Nutrition and Fitness Tracking App",
+  "private": true,
   "scripts": {
-    "start": "http-server dist -o",
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "setup": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ..",
+    "dev": "concurrently \"npm run frontend:dev\" \"npm run backend:dev\"",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:preview": "cd frontend && npm run preview",
+    "backend:dev": "cd backend && npm run dev",
+    "backend:start": "cd backend && npm start",
+    "build": "npm run frontend:build"
   },
-  "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "recharts": "^2.10.0"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.2.0",
-    "vite": "^5.0.0"
-  }
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "keywords": [
+    "nutrition",
+    "fitness",
+    "tracking",
+    "ai",
+    "wellness"
+  ],
+  "author": "",
+  "license": "ISC"
 }
